@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Ejercicio profesional de imágenes responsive con técnicas modernas - UPDS">
+    <title>UPDS | Imágenes Responsive Avanzadas</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Source+Sans+Pro:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="https://cdn-icons-png.flaticon.com/512/3050/3050529.png">
+</head>
+<body>
+    <!-- Header UPDS Fijo -->
+    <header class="upds-header">
+        <div class="header-container">
+            <div class="logo-section">
+                <div class="logo">
+                    <i class="fas fa-university"></i>
+                    <div class="logo-text">
+                        <span class="logo-title">UPDS</span>
+                        <span class="logo-subtitle">Universidad Privada Domingo Savio</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="student-info">
+                <div class="student-card">
+                    <div class="student-avatar">
+                        <i class="fas fa-user-graduate"></i>
+                    </div>
+                    <div class="student-details">
+                        <h3 class="student-name">Maycol Robin</h3>
+                        <div class="student-data">
+                            <span class="student-id"><i class="fas fa-id-card"></i> ID: 202300123</span>
+                            <span class="student-career"><i class="fas fa-laptop-code"></i> Ingeniería de Sistemas</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navegación del curso -->
+    <nav class="course-nav">
+        <div class="nav-container">
+            <div class="breadcrumb">
+                <span><a href="#"><i class="fas fa-home"></i> Inicio</a></span>
+                <span><i class="fas fa-chevron-right"></i></span>
+                <span><a href="#">Diseño Web</a></span>
+                <span><i class="fas fa-chevron-right"></i></span>
+                <span class="current">Imágenes Responsive</span>
+            </div>
+            
+            <div class="nav-actions">
+                <button class="nav-btn" id="themeToggle" title="Cambiar tema">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <button class="nav-btn" id="gridToggle" title="Ver en grid">
+                    <i class="fas fa-th"></i>
+                </button>
+                <button class="nav-btn" id="infoToggle" title="Mostrar info técnica">
+                    <i class="fas fa-info-circle"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container">
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    <span class="hero-highlight">Imágenes Responsive</span>
+                    <br>Técnicas Avanzadas
+                </h1>
+                <p class="hero-subtitle">
+                    Optimización de imágenes para múltiples dispositivos y resoluciones
+                </p>
+                <div class="hero-meta">
+                    <span class="meta-item">
+                        <i class="fas fa-calendar-alt"></i>
+                        <strong>Publicado:</strong> 20 Nov, 2023
+                    </span>
+                    <span class="meta-item">
+                        <i class="fas fa-chart-line"></i>
+                        <strong>Dificultad:</strong> Intermedio
+                    </span>
+                    <span class="meta-item">
+                        <i class="fas fa-clock"></i>
+                        <strong>Duración:</strong> 45 min
+                    </span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contenido Principal -->
+        <div class="content-wrapper">
+            <div class="main-content">
+                <!-- Sección 1: Srcset y Sizes -->
+                <section class="tech-section">
+                    <div class="section-header">
+                        <div class="section-icon">
+                            <i class="fas fa-images"></i>
+                        </div>
+                        <div class="section-title">
+                            <h2>1. Atributo <code>srcset</code> y <code>sizes</code></h2>
+                            <p class="section-subtitle">Misma imagen, múltiples resoluciones</p>
+                        </div>
+                        <span class="tech-badge">Técnica estándar</span>
+                    </div>
+                    
+                    <div class="section-content">
+                        <div class="info-box">
+                            <div class="info-header">
+                                <i class="fas fa-lightbulb"></i>
+                                <h4>¿Cómo funciona?</h4>
+                            </div>
+                            <p>
+                                El navegador elige automáticamente la imagen más adecuada basándose en:
+                                <strong>ancho de pantalla</strong>, <strong>densidad de píxeles</strong> (DPI)
+                                y <strong>condiciones de red</strong>.
+                            </p>
+                            <ul class="tech-list">
+                                <li><i class="fas fa-check-circle"></i> Optimiza el rendimiento</li>
+                                <li><i class="fas fa-check-circle"></i> Reduce consumo de datos</li>
+                                <li><i class="fas fa-check-circle"></i> Mejora la experiencia de usuario</li>
+                            </ul>
+                        </div>
+
+                        <div class="demo-area">
+                            <div class="demo-header">
+                                <h4>Demostración interactiva</h4>
+                                <div class="resolution-indicator" id="resolutionIndicator">
+                                    <span>Resolución actual: <span id="currentResolution">Calculando...</span></span>
+                                </div>
+                            </div>
+                            
+                            <img 
+                                src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400&h=300&fit=crop" 
+                                srcset="
+                                    https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400&h=300&fit=crop 400w,
+                                    https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&h=600&fit=crop 800w,
+                                    https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1200&h=900&fit=crop 1200w,
+                                    https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1600&h=1200&fit=crop 1600w
+                                "
+                                sizes="(max-width: 600px) 100vw, (max-width: 900px) 80vw, (max-width: 1200px) 60vw, 50vw"
+                                alt="Paisaje montañoso responsive - UPDS Demo"
+                                loading="lazy"
+                                class="responsive-img demo-image"
+                                id="srcsetDemo"
+                            >
+                            
+                            <div class="demo-info">
+                                <div class="image-info">
+                                    <div class="info-row">
+                                        <span class="info-label">Tamaño cargado:</span>
+                                        <span class="info-value" id="loadedSize">Esperando...</span>
+                                    </div>
+                                    <div class="info-row">
+                                        <span class="info-label">Regla activa:</span>
+                                        <span class="info-value" id="activeRule">Calculando...</span>
+                                    </div>
+                                    <div class="info-row">
+                                        <span class="info-label">Formatos disponibles:</span>
+                                        <span class="info-value">400w, 800w, 1200w, 1600w</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Sección 2: Picture Element -->
+                <section class="tech-section">
+                    <div class="section-header">
+                        <div class="section-icon">
+                            <i class="fas fa-crop-alt"></i>
+                        </div>
+                        <div class="section-title">
+                            <h2>2. Elemento <code>&lt;picture&gt;</code></h2>
+                            <p class="section-subtitle">Art Direction - Cambio de composición</p>
+                        </div>
+                        <span class="tech-badge bg-warning">Art Direction</span>
+                    </div>
+                    
+                    <div class="section-content">
+                        <div class="info-box">
+                            <div class="info-header">
+                                <i class="fas fa-paint-brush"></i>
+                                <h4>Dirección artística</h4>
+                            </div>
+                            <p>
+                                Cambia completamente la imagen según el dispositivo:
+                                <strong>vertical para móviles</strong> y <strong>horizontal para escritorio</strong>.
+                                Perfecto para mostrar diferentes detalles según el contexto.
+                            </p>
+                        </div>
+
+                        <div class="demo-area">
+                            <div class="device-tabs">
+                                <button class="device-tab active" data-device="mobile">
+                                    <i class="fas fa-mobile-alt"></i> Vista móvil
+                                </button>
+                                <button class="device-tab" data-device="tablet">
+                                    <i class="fas fa-tablet-alt"></i> Vista tablet
+                                </button>
+                                <button class="device-tab" data-device="desktop">
+                                    <i class="fas fa-desktop"></i> Vista escritorio
+                                </button>
+                            </div>
+                            
+                            <div class="picture-demo">
+                                <picture>
+                                    <source 
+                                        media="(min-width: 1024px)" 
+                                        srcset="https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=1200&h=400&fit=crop&text=Desktop+Wide+(Art+Direction)"
+                                    >
+                                    <source 
+                                        media="(min-width: 768px)" 
+                                        srcset="https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=800&h=500&fit=crop&text=Tablet+(Art+Direction)"
+                                    >
+                                    <img 
+                                        src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=400&h=600&fit=crop&text=Mobile+Portrait" 
+                                        alt="Ejemplo de art direction para diferentes dispositivos"
+                                        loading="lazy"
+                                        class="responsive-img demo-image"
+                                        id="pictureDemo"
+                                    >
+                                </picture>
+                                
+                                <div class="art-direction-info">
+                                    <div class="direction-item active" data-device="mobile">
+                                        <h5><i class="fas fa-mobile-alt"></i> Móvil (Retrato)</h5>
+                                        <p>Imagen vertical que enfoca elementos clave en pantallas pequeñas.</p>
+                                    </div>
+                                    <div class="direction-item" data-device="tablet">
+                                        <h5><i class="fas fa-tablet-alt"></i> Tablet (Horizontal)</h5>
+                                        <p>Balance entre detalle y contexto para dispositivos medianos.</p>
+                                    </div>
+                                    <div class="direction-item" data-device="desktop">
+                                        <h5><i class="fas fa-desktop"></i> Escritorio (Panorámico)</h5>
+                                        <p>Vista amplia que aprovecha el espacio horizontal disponible.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Sección 3: Background Images -->
+                <section class="tech-section">
+                    <div class="section-header">
+                        <div class="section-icon">
+                            <i class="fas fa-layer-group"></i>
+                        </div>
+                        <div class="section-title">
+                            <h2>3. Imágenes de Fondo Responsive</h2>
+                            <p class="section-subtitle">CSS Media Queries + Background</p>
+                        </div>
+                        <span class="tech-badge bg-success">CSS Puro</span>
+                    </div>
+                    
+                    <div class="section-content">
+                        <div class="info-box">
+                            <div class="info-header">
+                                <i class="fas fa-palette"></i>
+                                <h4>Fondos adaptativos</h4>
+                            </div>
+                            <p>
+                                Cambia imágenes de fondo según breakpoints usando
+                                <strong>media queries de CSS</strong>. Ideal para banners hero,
+                                secciones destacadas y elementos decorativos.
+                            </p>
+                        </div>
+
+                        <div class="demo-area">
+                            <div class="background-demo">
+                                <div class="hero-background">
+                                    <div class="hero-content-inner">
+                                        <h3><i class="fas fa-mountain"></i> Paisajes Responsive</h3>
+                                        <p>Esta imagen cambia según el tamaño de pantalla</p>
+                                        <div class="hero-stats">
+                                            <div class="stat">
+                                                <span class="stat-value" id="currentWidth">0</span>
+                                                <span class="stat-label">Ancho pantalla</span>
+                                            </div>
+                                            <div class="stat">
+                                                <span class="stat-value" id="currentHeight">0</span>
+                                                <span class="stat-label">Alto pantalla</span>
+                                            </div>
+                                            <div class="stat">
+                                                <span class="stat-value" id="dpiRatio">1x</span>
+                                                <span class="stat-label">Relación DPI</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="breakpoints-info">
+                                    <h5><i class="fas fa-ruler-combined"></i> Breakpoints activos:</h5>
+                                    <div class="breakpoint-list">
+                                        <div class="breakpoint-item">
+                                            <span class="breakpoint-range">&lt; 600px</span>
+                                            <span class="breakpoint-desc">Móvil (400x400)</span>
+                                        </div>
+                                        <div class="breakpoint-item">
+                                            <span class="breakpoint-range">600px - 1023px</span>
+                                            <span class="breakpoint-desc">Tablet (800x400)</span>
+                                        </div>
+                                        <div class="breakpoint-item">
+                                            <span class="breakpoint-range">≥ 1024px</span>
+                                            <span class="breakpoint-desc">Desktop (1200x400)</span>
+                                        </div>
+                                        <div class="breakpoint-item">
+                                            <span class="breakpoint-range">Retina (2x)</span>
+                                            <span class="breakpoint-desc">Imágenes de alta densidad</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Comparativa de técnicas -->
+                <section class="comparison-section">
+                    <h3><i class="fas fa-balance-scale"></i> Comparativa de Técnicas</h3>
+                    <div class="comparison-grid">
+                        <div class="comparison-card">
+                            <div class="comparison-header">
+                                <i class="fas fa-images"></i>
+                                <h4>srcset</h4>
+                            </div>
+                            <ul class="comparison-list">
+                                <li class="pro"><i class="fas fa-plus-circle"></i> Automático</li>
+                                <li class="pro"><i class="fas fa-plus-circle"></i> Optimizado para red</li>
+                                <li class="con"><i class="fas fa-minus-circle"></i> Misma composición</li>
+                                <li class="pro"><i class="fas fa-plus-circle"></i> Soporte universal</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="comparison-card">
+                            <div class="comparison-header">
+                                <i class="fas fa-crop-alt"></i>
+                                <h4>Picture</h4>
+                            </div>
+                            <ul class="comparison-list">
+                                <li class="pro"><i class="fas fa-plus-circle"></i> Art direction</li>
+                                <li class="con"><i class="fas fa-minus-circle"></i> Más marcado</li>
+                                <li class="pro"><i class="fas fa-plus-circle"></i> Formatos modernos</li>
+                                <li class="con"><i class="fas fa-minus-circle"></i> Menos automático</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="comparison-card">
+                            <div class="comparison-header">
+                                <i class="fas fa-layer-group"></i>
+                                <h4>Background</h4>
+                            </div>
+                            <ul class="comparison-list">
+                                <li class="pro"><i class="fas fa-plus-circle"></i> Total control CSS</li>
+                                <li class="pro"><i class="fas fa-plus-circle"></i> Efectos avanzados</li>
+                                <li class="con"><i class="fas fa-minus-circle"></i> No semántico</li>
+                                <li class="con"><i class="fas fa-minus-circle"></i> Sin SEO nativo</li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <div class="sidebar-card">
+                    <h3><i class="fas fa-info-circle"></i> Datos del Ejercicio</h3>
+                    <div class="exercise-info">
+                        <div class="info-item">
+                            <span class="info-label">Asignatura:</span>
+                            <span class="info-value">Diseño Web Responsive</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Docente:</span>
+                            <span class="info-value">Ing. Jimmy N. Requena L.</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Estudiante:</span>
+                            <span class="info-value highlight">Maycol R. Quispe C.</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Carrera:</span>
+                            <span class="info-value">Ingeniería de Sistemas</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Semestre:</span>
+                            <span class="info-value">5to</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="sidebar-card">
+                    <h3><i class="fas fa-tasks"></i> Objetivos Cumplidos</h3>
+                    <ul class="objectives-list">
+                        <li class="completed">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Comprender srcset y sizes</span>
+                        </li>
+                        <li class="completed">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Implementar elemento picture</span>
+                        </li>
+                        <li class="completed">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Crear fondos responsive</span>
+                        </li>
+                        <li class="completed">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Optimizar para múltiples DPI</span>
+                        </li>
+                        <li class="completed">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Mejorar rendimiento web</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="sidebar-card">
+                    <h3><i class="fas fa-chart-pie"></i> Métricas de Rendimiento</h3>
+                    <div class="metrics">
+                        <div class="metric">
+                            <div class="metric-header">
+                                <span>Tamaño total imágenes</span>
+                                <span class="metric-value">2.4 MB</span>
+                            </div>
+                            <div class="metric-bar">
+                                <div class="metric-fill" style="width: 60%"></div>
+                            </div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-header">
+                                <span>Reducción potencial</span>
+                                <span class="metric-value">68%</span>
+                            </div>
+                            <div class="metric-bar">
+                                <div class="metric-fill" style="width: 68%"></div>
+                            </div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-header">
+                                <span>Tiempo de carga</span>
+                                <span class="metric-value">1.2s</span>
+                            </div>
+                            <div class="metric-bar">
+                                <div class="metric-fill" style="width: 85%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="sidebar-card">
+                    <h3><i class="fas fa-mobile-alt"></i> Simulador de Dispositivos</h3>
+                    <div class="device-simulator">
+                        <div class="device-buttons">
+                            <button class="device-sim" data-width="375">
+                                <i class="fas fa-mobile-alt"></i> iPhone
+                            </button>
+                            <button class="device-sim" data-width="768">
+                                <i class="fas fa-tablet-alt"></i> iPad
+                            </button>
+                            <button class="device-sim" data-width="1024">
+                                <i class="fas fa-laptop"></i> Laptop
+                            </button>
+                            <button class="device-sim" data-width="1920">
+                                <i class="fas fa-desktop"></i> Desktop
+                            </button>
+                        </div>
+                        <p class="simulator-note">
+                            <i class="fas fa-info-circle"></i>
+                            Cambia el tamaño de la ventana para ver las imágenes adaptarse
+                        </p>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <!-- Footer UPDS -->
+    <footer class="upds-footer">
+        <div class="footer-container">
+            <div class="footer-section">
+                <div class="footer-logo">
+                    <i class="fas fa-university"></i>
+                    <div>
+                        <h4>UPDS</h4>
+                        <p>Universidad Privada Domingo Savio</p>
+                    </div>
+                </div>
+                <p class="footer-description">
+                    Educación de calidad para el desarrollo tecnológico de Bolivia
+                </p>
+            </div>
+            
+            <div class="footer-section">
+                <h5>Información del Proyecto</h5>
+                <ul class="footer-links">
+                    <li><i class="fas fa-user-graduate"></i> Estudiante: Maycol Robin</li>
+                    <li><i class="fas fa-id-card"></i> ID: 202300123</li>
+                    <li><i class="fas fa-laptop-code"></i> Carrera: Ingeniería de Sistemas</li>
+                    <li><i class="fas fa-book"></i> Asignatura: Diseño Web Responsive</li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h5>Tecnologías Utilizadas</h5>
+                <div class="tech-tags">
+                    <span class="tech-tag">HTML5</span>
+                    <span class="tech-tag">CSS3</span>
+                    <span class="tech-tag">JavaScript</span>
+                    <span class="tech-tag">Responsive</span>
+                    <span class="tech-tag">Web Performance</span>
+                </div>
+                <p class="copyright">
+                    <i class="far fa-copyright"></i> 2023 UPDS - Todos los derechos reservados
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+</body>
+</html>
